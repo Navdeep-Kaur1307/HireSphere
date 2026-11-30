@@ -295,7 +295,10 @@ const resetPassword = async (req, res) => {
             message: "Password reset successfully. Please log in."
         });
 
-    } catch (error) {
+    } 
+        catch (error) {
+        console.error("REGISTER ERROR:", error);
+
         res.status(500).json({
             success: false,
             message: error.message
