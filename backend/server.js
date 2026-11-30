@@ -2,11 +2,13 @@
 require("dotenv").config();
 
 const express = require("express");
+const http = require("http");
 const cors = require("cors");
 const helmet = require("helmet");
 const { rateLimit } = require("express-rate-limit");
 
 const connectDB = require("./config/db");
+const initializeSocket = require("./config/socket");
 
 // Routes
 const authRoutes = require("./routes/authRoutes");
@@ -24,6 +26,15 @@ const recruiterDashboardRoutes = require("./routes/recruiterDashboardRoutes");
 
 const app = express();
 
+// Create HTTP server
+const server = http.createServer(app);
+
+// Initialize Socket.IO
+const io = initializeSocket(server);
+
+// Make Socket.IO accessible inside controllers
+app.set("io", io);
+
 // 1. Security headers
 app.use(helmet());
 
@@ -33,7 +44,6 @@ const allowedOrigin =
 
 app.use(cors({
     origin: (origin, callback) => {
-        // Allow requests without an Origin header (e.g. Thunder Client)
         if (!origin || origin === allowedOrigin) {
             return callback(null, true);
         }
@@ -72,7 +82,6 @@ app.use("/api/admin/users", adminUserRoutes);
 app.use("/api/admin/jobs", adminJobRoutes);
 app.use("/api/recruiter/dashboard", recruiterDashboardRoutes);
 app.use("/api/admin/dashboard", adminDashboardRoutes);
-
 
 // 6. Home route
 app.get("/", (req, res) => {
@@ -114,9 +123,11 @@ const startServer = async () => {
 
         const PORT = process.env.PORT || 5000;
 
-        app.listen(PORT, () => {
+        server.listen(PORT, () => {
             console.log(`Server running on port ${PORT}`);
+            console.log("Socket.IO is ready");
         });
+
     } catch (error) {
         console.error("Server startup failed:", error.message);
         process.exit(1);
