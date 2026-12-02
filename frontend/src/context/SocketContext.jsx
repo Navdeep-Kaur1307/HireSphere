@@ -1,15 +1,8 @@
-import {
-    createContext,
-    useContext,
-    useEffect,
-    useState
-} from "react";
-
+import { createContext,useContext,useEffect,useState} from "react";
 import { io } from "socket.io-client";
 import { useAuth } from "./AuthContext";
 
 const SocketContext = createContext(null);
-
 export const SocketProvider = ({ children }) => {
     const { user } = useAuth();
 
@@ -25,7 +18,6 @@ export const SocketProvider = ({ children }) => {
             setConnected(false);
             return;
         }
-
         const socketInstance = io(
             import.meta.env.VITE_SOCKET_URL || "http://localhost:5000",
             {
