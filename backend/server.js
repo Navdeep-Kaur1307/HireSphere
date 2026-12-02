@@ -40,7 +40,7 @@ app.use(helmet());
 
 // 2. CORS configuration
 const allowedOrigin =
-    process.env.FRONTEND_URL || "http://localhost:5173";
+    process.env.FRONTEND_URL || "http://localhost:5173" || "https://hire-sphere-phi.vercel.app";
 
 app.use(cors({
     origin: (origin, callback) => {
