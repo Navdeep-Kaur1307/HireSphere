@@ -19,7 +19,7 @@ export const SocketProvider = ({ children }) => {
             return;
         }
         const socketInstance = io(
-            import.meta.env.VITE_SOCKET_URL || "http://localhost:5000",
+            import.meta.env.VITE_SOCKET_URL || "https://hiresphere-1-zm8o.onrender.com" || "http://localhost:5000",
             {
                 auth: {
                     token
