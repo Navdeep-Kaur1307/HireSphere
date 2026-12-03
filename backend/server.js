@@ -38,17 +38,12 @@ app.set("io", io);
 // 1. Security headers
 app.use(helmet());
 
-// 2. CORS configuration
-const allowedOrigin =
-    process.env.FRONTEND_URL || "http://localhost:5173" || "https://hire-sphere-git-main-navdeep21.vercel.app" || "*";
+// 2. CORS configuration - Allow all origins
 app.use(cors({
-    origin: (origin, callback) => {
-        if (!origin || origin === allowedOrigin) {
-            return callback(null, true);
-        }
-
-        return callback(new Error("Not allowed by CORS"));
-    }
+    origin: "*",
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: false
 }));
 
 // 3. Parse JSON
@@ -99,13 +94,6 @@ app.use((req, res) => {
 app.use((error, req, res, next) => {
     console.error("Server Error:", error.message);
 
-    if (error.message === "Not allowed by CORS") {
-        return res.status(403).json({
-            success: false,
-            message: "This origin is not allowed"
-        });
-    }
-
     res.status(error.status || 500).json({
         success: false,
         message:
@@ -120,11 +108,12 @@ const startServer = async () => {
     try {
         await connectDB();
 
-        const PORT = process.env.PORT || "https://hiresphere-1-zm8o.onrender.com" || 5000;
+        const PORT = process.env.PORT || 5000;
 
         server.listen(PORT, () => {
             console.log(`Server running on port ${PORT}`);
             console.log("Socket.IO is ready");
+            console.log("CORS enabled for all origins");
         });
 
     } catch (error) {

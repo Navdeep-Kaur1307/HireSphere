@@ -7,6 +7,7 @@
   border: 2px solid transparent;
   transition: border-color 0.3s;
   margin-bottom: 24px;
+  background-color:linear-gradient(90deg, rgba(255, 0, 150, 0.1) 0%, #9d0ae61a 100%);
 
   &:hover {
     border-color: var(--accent-border);
